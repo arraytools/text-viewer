@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    image: text-viewer
+    ports:
+      - "5173:5173"
+    container_name: text-viewer
+    volumes:
+      - ./src:/app/src   # mount your local src folder
+      - ./index.html:/app/index.html
+    restart: unless-stopped
+    command: ["npm", "run", "dev", "--", "--host"]
